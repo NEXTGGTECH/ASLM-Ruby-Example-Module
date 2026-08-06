@@ -1,0 +1,512 @@
+{
+    "fileVersion": 2,
+    "id": "aslm-ruby-example",
+    "name": "Example Ruby Module",
+    "description": "This module a reference ASLM API for defining settings, publishing a download catalog, receiving the ASLM theme and locale, and communicating with other modules",
+    "version": "1.0",
+    "author": "NEXTGGTECH",
+    "type": "ui",
+    "category": [
+        "developer-tools"
+    ],
+    "hasPage": true,
+    "icon": "icon.png",
+    "sidebarIcon": "sidebar_icon.png",
+    "source": {
+        "type": "github",
+        "repo": "NEXTGGTECH/ASLM-Ruby-Example-Module"
+    },
+    "supportedPlatforms": [
+        {
+            "os": "windows",
+            "arch": "amd64",
+            "key": "windows-amd64"
+        },
+        {
+            "os": "windows",
+            "arch": "arm64",
+            "key": "windows-arm64"
+        },
+        {
+            "os": "macos",
+            "arch": "amd64",
+            "key": "macos-amd64"
+        },
+        {
+            "os": "macos",
+            "arch": "arm64",
+            "key": "macos-arm64"
+        }
+    ],
+    "engines": [
+        {
+            "fileVersion": 2,
+            "id": "ruby-runtime",
+            "name": "Portable Ruby Runtime",
+            "description": "Isolated Ruby 3.4.5 runtime that uses the AMD64 build under emulation on Windows ARM64",
+            "version": "3.4.5",
+            "type": "runtime",
+            "supportedPlatforms": [
+                {
+                    "os": "windows",
+                    "arch": "amd64",
+                    "key": "windows-amd64"
+                },
+                {
+                    "os": "windows",
+                    "arch": "arm64",
+                    "key": "windows-arm64"
+                },
+                {
+                    "os": "macos",
+                    "arch": "amd64",
+                    "key": "macos-amd64"
+                },
+                {
+                    "os": "macos",
+                    "arch": "arm64",
+                    "key": "macos-arm64"
+                }
+            ],
+            "windows-amd64": {
+                "executablePath": "runtime/bin/ruby.exe",
+                "packageManager": {
+                    "command": "-S gem install --no-document"
+                },
+                "moduleEnvironment": {
+                    "enabled": true,
+                    "directoryPrefix": "gems-",
+                    "kind": "ruby-gems",
+                    "executablePath": "{engineExecutable}",
+                    "packageManagerExecutable": "{engineExecutable}",
+                    "packageManagerCommand": "-S gem install --no-document",
+                    "environment": {
+                        "GEM_HOME": "{environmentDir}",
+                        "GEM_PATH": "{environmentDir};{engineDir}/runtime/lib/ruby/gems/3.4.0",
+                        "PATH": "{environmentDir}/bin;{engineDir}/runtime/bin;{path}"
+                    }
+                },
+                "requirements": {
+                    "diskSpaceMb": 512
+                },
+                "install": [
+                    {
+                        "action": "download",
+                        "name": "Download the portable Ruby archive",
+                        "url": "https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.4.5-1/rubyinstaller-3.4.5-1-x64.7z",
+                        "dest": "{temp}/ruby.7z",
+                        "sha256": "61634b204f808deec191a6819e4c25c7b3005d84537b24c4fbe7c604aeece89f"
+                    },
+                    {
+                        "action": "download",
+                        "name": "Download the standalone 7-Zip extractor",
+                        "url": "https://github.com/ip7z/7zip/releases/download/26.02/7zr.exe",
+                        "dest": "{temp}/7zr.exe",
+                        "sha256": "56b8cc9f4971cef253644fafe54063ed7fdca551d4dee0f8c6baa81b855acd72"
+                    },
+                    {
+                        "action": "execute",
+                        "name": "Extract portable Ruby",
+                        "command": "{temp}/7zr.exe x {temp}/ruby.7z -o{temp}/ruby-extract -y"
+                    },
+                    {
+                        "action": "move",
+                        "name": "Move portable Ruby into the engine directory",
+                        "source": "{temp}/ruby-extract/rubyinstaller-3.4.5-1-x64",
+                        "dest": "{engineDir}/runtime"
+                    },
+                    {
+                        "action": "cleanup",
+                        "name": "Remove installation downloads",
+                        "target": "{temp}"
+                    }
+                ],
+                "postInstall": []
+            },
+            "windows-arm64": {
+                "executablePath": "runtime/bin/ruby.exe",
+                "packageManager": {
+                    "command": "-S gem install --no-document"
+                },
+                "moduleEnvironment": {
+                    "enabled": true,
+                    "directoryPrefix": "gems-",
+                    "kind": "ruby-gems-amd64-emulated",
+                    "executablePath": "{engineExecutable}",
+                    "packageManagerExecutable": "{engineExecutable}",
+                    "packageManagerCommand": "-S gem install --no-document",
+                    "environment": {
+                        "GEM_HOME": "{environmentDir}",
+                        "GEM_PATH": "{environmentDir};{engineDir}/runtime/lib/ruby/gems/3.4.0",
+                        "PATH": "{environmentDir}/bin;{engineDir}/runtime/bin;{path}"
+                    }
+                },
+                "requirements": {
+                    "diskSpaceMb": 512
+                },
+                "install": [
+                    {
+                        "action": "download",
+                        "name": "Download the AMD64 portable Ruby archive",
+                        "url": "https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.4.5-1/rubyinstaller-3.4.5-1-x64.7z",
+                        "dest": "{temp}/ruby.7z",
+                        "sha256": "61634b204f808deec191a6819e4c25c7b3005d84537b24c4fbe7c604aeece89f"
+                    },
+                    {
+                        "action": "download",
+                        "name": "Download the standalone 7-Zip extractor",
+                        "url": "https://github.com/ip7z/7zip/releases/download/26.02/7zr.exe",
+                        "dest": "{temp}/7zr.exe",
+                        "sha256": "56b8cc9f4971cef253644fafe54063ed7fdca551d4dee0f8c6baa81b855acd72"
+                    },
+                    {
+                        "action": "execute",
+                        "name": "Extract AMD64 portable Ruby through Windows emulation",
+                        "command": "{temp}/7zr.exe x {temp}/ruby.7z -o{temp}/ruby-extract -y"
+                    },
+                    {
+                        "action": "move",
+                        "name": "Move portable Ruby into the engine directory",
+                        "source": "{temp}/ruby-extract/rubyinstaller-3.4.5-1-x64",
+                        "dest": "{engineDir}/runtime"
+                    },
+                    {
+                        "action": "cleanup",
+                        "name": "Remove installation downloads",
+                        "target": "{temp}"
+                    }
+                ],
+                "postInstall": []
+            },
+            "macos-amd64": {
+                "executablePath": "runtime/bin/ruby",
+                "packageManager": {
+                    "command": "-S gem install --no-document"
+                },
+                "moduleEnvironment": {
+                    "enabled": true,
+                    "directoryPrefix": "gems-",
+                    "kind": "ruby-gems",
+                    "executablePath": "{engineExecutable}",
+                    "packageManagerExecutable": "{engineExecutable}",
+                    "packageManagerCommand": "-S gem install --no-document",
+                    "environment": {
+                        "GEM_HOME": "{environmentDir}",
+                        "GEM_PATH": "{environmentDir}:{engineDir}/runtime/lib/ruby/gems/3.4.0",
+                        "PATH": "{environmentDir}/bin:{engineDir}/runtime/bin:{path}"
+                    }
+                },
+                "requirements": {
+                    "diskSpaceMb": 512
+                },
+                "install": [
+                    {
+                        "action": "download",
+                        "name": "Download portable Ruby for Intel macOS",
+                        "url": "https://github.com/Homebrew/homebrew-portable-ruby/releases/download/3.4.5/portable-ruby-3.4.5.el_capitan.bottle.tar.gz",
+                        "dest": "{temp}/ruby.tar.gz",
+                        "sha256": "0c78b38f22fb9b42df6918db00e6f5a80d5b35164f910ffe4c89159326ae98cf"
+                    },
+                    {
+                        "action": "extract",
+                        "name": "Extract portable Ruby",
+                        "source": "{temp}/ruby.tar.gz",
+                        "dest": "{temp}/ruby-extract"
+                    },
+                    {
+                        "action": "move",
+                        "name": "Move portable Ruby into the engine directory",
+                        "source": "{temp}/ruby-extract/portable-ruby/3.4.5",
+                        "dest": "{engineDir}/runtime"
+                    },
+                    {
+                        "action": "cleanup",
+                        "name": "Remove installation downloads",
+                        "target": "{temp}"
+                    }
+                ],
+                "postInstall": []
+            },
+            "macos-arm64": {
+                "executablePath": "runtime/bin/ruby",
+                "packageManager": {
+                    "command": "-S gem install --no-document"
+                },
+                "moduleEnvironment": {
+                    "enabled": true,
+                    "directoryPrefix": "gems-",
+                    "kind": "ruby-gems",
+                    "executablePath": "{engineExecutable}",
+                    "packageManagerExecutable": "{engineExecutable}",
+                    "packageManagerCommand": "-S gem install --no-document",
+                    "environment": {
+                        "GEM_HOME": "{environmentDir}",
+                        "GEM_PATH": "{environmentDir}:{engineDir}/runtime/lib/ruby/gems/3.4.0",
+                        "PATH": "{environmentDir}/bin:{engineDir}/runtime/bin:{path}"
+                    }
+                },
+                "requirements": {
+                    "diskSpaceMb": 512
+                },
+                "install": [
+                    {
+                        "action": "download",
+                        "name": "Download portable Ruby for Apple Silicon",
+                        "url": "https://github.com/Homebrew/homebrew-portable-ruby/releases/download/3.4.5/portable-ruby-3.4.5.arm64_big_sur.bottle.tar.gz",
+                        "dest": "{temp}/ruby.tar.gz",
+                        "sha256": "20fa657858e44a4b39171d6e4111f8a9716eb62a78ebbd1491d94f90bb7b830a"
+                    },
+                    {
+                        "action": "extract",
+                        "name": "Extract portable Ruby",
+                        "source": "{temp}/ruby.tar.gz",
+                        "dest": "{temp}/ruby-extract"
+                    },
+                    {
+                        "action": "move",
+                        "name": "Move portable Ruby into the engine directory",
+                        "source": "{temp}/ruby-extract/portable-ruby/3.4.5",
+                        "dest": "{engineDir}/runtime"
+                    },
+                    {
+                        "action": "cleanup",
+                        "name": "Remove installation downloads",
+                        "target": "{temp}"
+                    }
+                ],
+                "postInstall": []
+            },
+            "status": {
+                "installed": false,
+                "installedVersion": null,
+                "lastChecked": null
+            }
+        }
+    ],
+    "update": {
+        "mode": "release",
+        "channel": "release",
+        "branch": "main",
+        "preserve": [
+            "Settings/settings.json"
+        ],
+        "runFirstRunAfterUpdate": true
+    },
+    "dependencies": {
+        "engines": [
+            {
+                "id": "ruby-runtime",
+                "libraries": [
+                    "railties:8.1.3.1",
+                    "webrick:1.9.2",
+                    "tzinfo-data:1.2026.3"
+                ]
+            }
+        ]
+    },
+    "commands": {
+        "firstRun": [
+            {
+                "name": "Initialize settings.json",
+                "description": "Optional firstRun description",
+                "engine": "ruby-runtime",
+                "exec": "main.rb first_run"
+            }
+        ],
+        "run": [
+            {
+                "name": "Rails WebView server",
+                "description": "Optional run description",
+                "engine": "ruby-runtime",
+                "exec": "main.rb runserver"
+            }
+        ]
+    },
+    "settingCategories": [
+        {
+            "id": "general",
+            "name": "General",
+            "description": "Core module and WebView behavior"
+        },
+        {
+            "id": "diagnostics",
+            "name": "Diagnostics",
+            "description": "Optional logging and diagnostic output controlled by Boolean value"
+        },
+        {
+            "id": "security",
+            "name": "Security",
+            "description": "Sample secret values and authenticated interop requests"
+        }
+    ],
+    "settings": [
+        {
+            "key": "example-port",
+            "name": "Port number",
+            "type": "port",
+            "default": 20000,
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key example-port",
+            "setExec": "main.rb set_setting --key example-port --value {value}",
+            "category": "general"
+        },
+        {
+            "key": "example-string",
+            "name": "String value",
+            "description": "Example description",
+            "type": "string",
+            "default": "Example Ruby Module - ASLM reference UI",
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key example-string",
+            "setExec": "main.rb set_setting --key example-string --value {value}",
+            "category": "general"
+        },
+        {
+            "key": "example-bool",
+            "name": "Boolean value",
+            "type": "bool",
+            "default": true,
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key example-bool",
+            "setExec": "main.rb set_setting --key example-bool --value {value}",
+            "category": "diagnostics"
+        },
+        {
+            "key": "example-int",
+            "name": "Integer value",
+            "type": "int",
+            "default": 10000,
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key example-int",
+            "setExec": "main.rb set_setting --key example-int --value {value}",
+            "category": "general"
+        },
+        {
+            "key": "example-number",
+            "name": "Float value",
+            "type": "number",
+            "default": 0.25,
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key example-number",
+            "setExec": "main.rb set_setting --key example-number --value {value}",
+            "category": "diagnostics",
+            "dependsOn": "example-bool"
+        },
+        {
+            "key": "example-password",
+            "name": "Password value",
+            "type": "password",
+            "default": "sk-1234-5678-9012-3456-7890",
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key example-password",
+            "setExec": "main.rb set_setting --key example-password --value {value}",
+            "category": "security"
+        },
+        {
+            "key": "example-select",
+            "name": "Select value",
+            "type": "select",
+            "default": "debug",
+            "allowedValues": [
+                "basic",
+                "debug",
+                "trace"
+            ],
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key example-select",
+            "setExec": "main.rb set_setting --key example-select --value {value}",
+            "category": "diagnostics",
+            "dependsOn": "example-bool"
+        },
+        {
+            "key": "ruby-runtime",
+            "name": "Engine flag",
+            "type": "engine",
+            "default": true,
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key ruby-runtime",
+            "setExec": "main.rb set_setting --key ruby-runtime --value {value}"
+        },
+        {
+            "key": "ruby-runtime_path",
+            "name": "Path value",
+            "type": "path",
+            "default": null,
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key ruby-runtime_path",
+            "setExec": "main.rb set_setting --key ruby-runtime_path --value {value}"
+        },
+        {
+            "key": "ruby-runtime_data",
+            "name": "Data directory",
+            "type": "data",
+            "default": null,
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key ruby-runtime_data",
+            "setExec": "main.rb set_setting --key ruby-runtime_data --value {value}"
+        },
+        {
+            "key": "ruby-runtime_models",
+            "name": "Models directory",
+            "type": "models",
+            "default": null,
+            "engine": "ruby-runtime",
+            "getExec": "main.rb get_setting --key ruby-runtime_models",
+            "setExec": "main.rb set_setting --key ruby-runtime_models --value {value}"
+        },
+        {
+            "key": "example-theme",
+            "name": "Host theme snapshot",
+            "type": "theme",
+            "engine": "ruby-runtime",
+            "setExec": "main.rb apply_aslm_host_theme --file {value}"
+        },
+        {
+            "key": "example-locale",
+            "name": "Host locale snapshot",
+            "type": "locale",
+            "engine": "ruby-runtime",
+            "setExec": "main.rb apply_aslm_locale --file {value}"
+        }
+    ],
+    "downloadsBridge": {
+        "protocolVersion": 1,
+        "engine": "ruby-runtime",
+        "entryPoint": "main.rb downloads_bridge",
+        "operations": [
+            "list_categories",
+            "list_items",
+            "describe_item",
+            "resolve_install",
+            "resolve_uninstall"
+        ],
+        "categories": [
+            {
+                "id": "example-catalog",
+                "title": "Example Ruby Module",
+                "description": "Sample catalog entries that demonstrate filters, item details, tags, and download variants",
+                "groupKey": "ruby-reference",
+                "targetRef": "example_data",
+                "sortOrder": 10
+            }
+        ],
+        "targets": {
+            "example_data": {
+                "root": "Data",
+                "relative": "example-downloads",
+                "description": "Example download directory"
+            }
+        }
+    },
+    "moduleInterop": {
+        "protocolVersion": 1,
+        "client": {
+            "enabled": true
+        }
+    },
+    "status": {
+        "installed": false,
+        "enabled": false,
+        "firstRunCompleted": false
+    }
+}
