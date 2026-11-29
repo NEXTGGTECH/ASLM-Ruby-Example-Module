@@ -36,6 +36,11 @@
             "os": "macos",
             "arch": "arm64",
             "key": "macos-arm64"
+        },
+        {
+            "os": "linux",
+            "arch": "amd64",
+            "key": "linux-amd64"
         }
     ],
     "engines": [
@@ -66,6 +71,11 @@
                     "os": "macos",
                     "arch": "arm64",
                     "key": "macos-arm64"
+                },
+                {
+                    "os": "linux",
+                    "arch": "amd64",
+                    "key": "linux-amd64"
                 }
             ],
             "windows-amd64": {
@@ -255,6 +265,55 @@
                         "url": "https://github.com/Homebrew/homebrew-portable-ruby/releases/download/3.4.5/portable-ruby-3.4.5.arm64_big_sur.bottle.tar.gz",
                         "dest": "{temp}/ruby.tar.gz",
                         "sha256": "20fa657858e44a4b39171d6e4111f8a9716eb62a78ebbd1491d94f90bb7b830a"
+                    },
+                    {
+                        "action": "extract",
+                        "name": "Extract portable Ruby",
+                        "source": "{temp}/ruby.tar.gz",
+                        "dest": "{temp}/ruby-extract"
+                    },
+                    {
+                        "action": "move",
+                        "name": "Move portable Ruby into the engine directory",
+                        "source": "{temp}/ruby-extract/portable-ruby/3.4.5",
+                        "dest": "{engineDir}/runtime"
+                    },
+                    {
+                        "action": "cleanup",
+                        "name": "Remove installation downloads",
+                        "target": "{temp}"
+                    }
+                ],
+                "postInstall": []
+            },
+            "linux-amd64": {
+                "executablePath": "runtime/bin/ruby",
+                "packageManager": {
+                    "command": "-S gem install --no-document"
+                },
+                "moduleEnvironment": {
+                    "enabled": true,
+                    "directoryPrefix": "gems-",
+                    "kind": "ruby-gems",
+                    "executablePath": "{engineExecutable}",
+                    "packageManagerExecutable": "{engineExecutable}",
+                    "packageManagerCommand": "-S gem install --no-document",
+                    "environment": {
+                        "GEM_HOME": "{environmentDir}",
+                        "GEM_PATH": "{environmentDir}:{engineDir}/runtime/lib/ruby/gems/3.4.0",
+                        "PATH": "{environmentDir}/bin:{engineDir}/runtime/bin:{path}"
+                    }
+                },
+                "requirements": {
+                    "diskSpaceMb": 512
+                },
+                "install": [
+                    {
+                        "action": "download",
+                        "name": "Download portable Ruby for Linux AMD64",
+                        "url": "https://github.com/spinel-coop/rv-ruby/releases/download/3.4.5/portable-ruby-3.4.5.x86_64_linux.bottle.tar.gz",
+                        "dest": "{temp}/ruby.tar.gz",
+                        "sha256": "893f6073c4cb8f7cc1e8fcaf9afc824f2b2e1ad8b719790437b2bd2d4b1c490f"
                     },
                     {
                         "action": "extract",
